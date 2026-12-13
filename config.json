@@ -1,0 +1,164 @@
+{
+  "_note": "Modifica questo file per aggiungere/togliere fonti. 'enabled': false disattiva una fonte senza cancellarla. 'cat' può essere una categoria precisa oppure 'auto' (la categoria viene scelta dalle parole chiave in 'classifier').",
+  "timezone": "Europe/Rome",
+  "schedule_hours": [7, 15],
+  "retention_days": 90,
+  "max_age_days": 3,
+  "max_items_per_category_per_day": 25,
+  "top_n": 5,
+  "translate_to_italian": true,
+
+  "areas": { "attualita": "Attualità", "professione": "Professione" },
+
+  "categories": [
+    { "id": "politica_interna", "label": "Politica interna", "area": "attualita" },
+    { "id": "politica_estera",  "label": "Politica estera",  "area": "attualita" },
+    { "id": "cronaca",          "label": "Cronaca",          "area": "attualita" },
+    { "id": "cultura",          "label": "Cultura",          "area": "attualita" },
+    { "id": "comunicazione",    "label": "Comunicazione",    "area": "professione" },
+    { "id": "marketing",        "label": "Marketing",        "area": "professione" },
+    { "id": "tecnologia",       "label": "Tecnologia",       "area": "professione" },
+    { "id": "lavoro",           "label": "Mondo del lavoro", "area": "professione" }
+  ],
+
+  "weights": {
+    "attualita":   { "novita": 0.25, "impatto": 0.25, "rete": 0.25, "autorevolezza": 0.25 },
+    "professione": { "novita": 0.20, "impatto": 0.20, "rete": 0.15, "autorevolezza": 0.20, "lavoro": 0.25 }
+  },
+
+  "job_keywords": [],
+
+  "impact_keywords": [
+    "governo", "decreto", "legge", "manovra", "riforma", "guerra", "attacco", "miliardi", "sciopero",
+    "approvato", "approvata", "storico", "record", "crisi", "emergenza", "ultima ora", "accordo",
+    "sanzioni", "elezioni", "sentenza", "acquisizione", "lancia", "intelligenza artificiale"
+  ],
+
+  "classifier": {
+    "politica_interna": ["governo", "meloni", "parlamento", "camera", "senato", "ministro", "ministra", "premier", "elezioni", "referendum", "partito", "pd", "lega", "fratelli d'italia", "m5s", "forza italia", "manovra", "legge di bilancio", "decreto", "quirinale", "mattarella", "opposizione", "maggioranza", "schlein", "salvini", "tajani", "conte", "regioni", "autonomia", "premierato"],
+    "politica_estera": ["ucraina", "russia", "gaza", "israele", "usa", "stati uniti", "trump", "casa bianca", "ue", "unione europea", "bruxelles", "nato", "onu", "cina", "medio oriente", "putin", "zelensky", "iran", "ambasciatore", "vertice", "sanzioni", "g7", "g20", "parlamento europeo", "commissione europea"],
+    "cronaca": ["omicidio", "arrestato", "arrestati", "arresto", "incidente", "polizia", "carabinieri", "indagini", "indagato", "procura", "tribunale", "sentenza", "rapina", "incendio", "morto", "morti", "ferito", "feriti", "maltempo", "alluvione", "terremoto", "truffa", "furto", "condannato", "processo"],
+    "cultura": ["libro", "libri", "mostra", "museo", "film", "cinema", "teatro", "festival", "concerto", "romanzo", "premio", "artista", "musica", "serie tv", "autore", "scrittore", "scrittrice", "letteratura", "pittura", "opera", "biennale", "oscar"],
+    "comunicazione": ["comunicazione", "pr", "ufficio stampa", "giornalismo", "giornalista", "editoria", "media", "tv", "radio", "giornali", "quotidiano", "brand reputation", "reputazione", "crisi di comunicazione", "podcast", "audience", "auditel", "social media", "storytelling", "branded content", "branded entertainment", "relazioni pubbliche", "editore", "testata"],
+    "marketing": ["marketing", "pubblicità", "advertising", "campagna", "brand", "adv", "seo", "sem", "e-commerce", "influencer", "spot", "agenzia", "media planning", "lead generation", "crm", "content marketing", "investimenti pubblicitari", "creatività", "cannes lions", "consumatori", "retail media", "performance marketing", "newsletter"],
+    "tecnologia": ["intelligenza artificiale", "ai", "ia", "chatgpt", "openai", "anthropic", "google", "microsoft", "apple", "meta", "software", "app", "cybersicurezza", "cloud", "smartphone", "startup", "digitale", "algoritmo", "dati", "robot", "chip", "tecnologia", "innovazione", "cyber", "hacker", "5g", "quantistico"],
+    "lavoro": ["lavoro", "lavoratori", "occupazione", "disoccupazione", "contratto", "contratti", "stipendi", "stipendio", "salario", "salari", "smart working", "sindacato", "sindacati", "cassa integrazione", "assunzioni", "licenziamenti", "pensioni", "inps", "jobs act", "welfare", "formazione", "recruiting", "hr", "risorse umane", "carriera", "settimana corta", "salario minimo"]
+  },
+
+  "sources": [
+    {
+      "name": "ANSA", "authority": 0.90, "lang": "it", "enabled": true,
+      "feeds": [
+        { "url": "https://www.ansa.it/sito/notizie/politica/politica_rss.xml", "cat": "politica_interna" },
+        { "url": "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml",       "cat": "politica_estera" },
+        { "url": "https://www.ansa.it/sito/notizie/cronaca/cronaca_rss.xml",   "cat": "cronaca" },
+        { "url": "https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml",   "cat": "cultura" }
+      ]
+    },
+    {
+      "name": "la Repubblica", "authority": 0.85, "lang": "it", "enabled": true,
+      "feeds": [
+        { "url": "https://www.repubblica.it/rss/politica/rss2.0.xml", "cat": "politica_interna" },
+        { "url": "https://www.repubblica.it/rss/esteri/rss2.0.xml",   "cat": "politica_estera" },
+        { "url": "https://www.repubblica.it/rss/cronaca/rss2.0.xml",  "cat": "cronaca" },
+        { "url": "https://www.repubblica.it/rss/cultura/rss2.0.xml",  "cat": "cultura" },
+        { "url": "https://www.repubblica.it/rss/tecnologia/rss2.0.xml", "cat": "auto", "area": "professione", "default_cat": "tecnologia" }
+      ]
+    },
+    {
+      "name": "Corriere della Sera", "authority": 0.90, "lang": "it", "enabled": true,
+      "feeds": [
+        { "url": "https://xml2.corriere.it/rss/politica.xml", "cat": "politica_interna" },
+        { "url": "https://xml2.corriere.it/rss/esteri.xml",   "cat": "politica_estera" },
+        { "url": "https://xml2.corriere.it/rss/cronache.xml", "cat": "cronaca" },
+        { "url": "https://xml2.corriere.it/rss/cultura.xml",  "cat": "cultura" }
+      ]
+    },
+    {
+      "name": "Il Sole 24 Ore", "authority": 0.90, "lang": "it", "enabled": true,
+      "feeds": [
+        { "url": "https://www.ilsole24ore.com/rss/italia--politica.xml", "cat": "politica_interna" },
+        { "url": "https://www.ilsole24ore.com/rss/mondo.xml",            "cat": "politica_estera" },
+        { "url": "https://www.ilsole24ore.com/rss/cultura.xml",          "cat": "cultura" },
+        { "url": "https://www.ilsole24ore.com/rss/tecnologie.xml",       "cat": "auto", "area": "professione", "default_cat": "tecnologia" },
+        { "url": "https://www.ilsole24ore.com/rss/italia.xml",           "cat": "auto" }
+      ]
+    },
+    {
+      "name": "Sky TG24", "authority": 0.80, "lang": "it", "enabled": true,
+      "feeds": [
+        { "url": "https://tg24.sky.it/rss/politica.xml", "cat": "politica_interna" },
+        { "url": "https://tg24.sky.it/rss/mondo.xml",    "cat": "politica_estera" },
+        { "url": "https://tg24.sky.it/rss/cronaca.xml",  "cat": "cronaca" },
+        { "url": "https://tg24.sky.it/rss/cultura.xml",  "cat": "cultura" }
+      ]
+    },
+    {
+      "name": "TGCOM24", "authority": 0.70, "lang": "it", "enabled": true,
+      "feeds": [
+        { "url": "https://www.tgcom24.mediaset.it/rss/politica.xml", "cat": "politica_interna" },
+        { "url": "https://www.tgcom24.mediaset.it/rss/mondo.xml",    "cat": "politica_estera" },
+        { "url": "https://www.tgcom24.mediaset.it/rss/cronaca.xml",  "cat": "cronaca" },
+        { "url": "https://www.tgcom24.mediaset.it/rss/cultura.xml",  "cat": "cultura" }
+      ]
+    },
+    {
+      "name": "Adnkronos", "authority": 0.75, "lang": "it", "enabled": true,
+      "feeds": [
+        { "url": "https://www.adnkronos.com/RSS_Politica.xml", "cat": "politica_interna" },
+        { "url": "https://www.adnkronos.com/RSS_Esteri.xml",   "cat": "politica_estera" },
+        { "url": "https://www.adnkronos.com/RSS_Cronaca.xml",  "cat": "cronaca" },
+        { "url": "https://www.adnkronos.com/RSS_Cultura.xml",  "cat": "cultura" }
+      ]
+    },
+
+    {
+      "name": "Prima Online", "authority": 0.85, "lang": "it", "enabled": true, "pro_fit": 1.0,
+      "feeds": [ { "url": "https://www.primaonline.it/feed/", "cat": "auto", "area": "professione", "default_cat": "comunicazione" } ]
+    },
+    {
+      "name": "Engage", "authority": 0.80, "lang": "it", "enabled": true, "pro_fit": 1.0,
+      "feeds": [ { "url": "https://www.engage.it/feed/", "cat": "auto", "area": "professione", "default_cat": "marketing" } ]
+    },
+    {
+      "name": "OBE", "authority": 0.70, "lang": "it", "enabled": false, "pro_fit": 1.0,
+      "_note": "URL del feed da confermare: inserirlo qui sotto e mettere enabled: true",
+      "feeds": [ { "url": "", "cat": "auto", "area": "professione", "default_cat": "comunicazione" } ]
+    },
+    {
+      "name": "UPA", "authority": 0.75, "lang": "it", "enabled": true, "pro_fit": 1.0,
+      "feeds": [ { "url": "https://www.upa.it/feed/", "cat": "auto", "area": "professione", "default_cat": "marketing" } ]
+    },
+    {
+      "name": "Wired Italia", "authority": 0.80, "lang": "it", "enabled": true, "pro_fit": 0.9,
+      "feeds": [ { "url": "https://www.wired.it/feed/rss", "cat": "auto", "area": "professione", "default_cat": "tecnologia" } ]
+    },
+    {
+      "name": "Il Post", "authority": 0.80, "lang": "it", "enabled": true, "pro_fit": 0.5,
+      "feeds": [ { "url": "https://www.ilpost.it/feed/", "cat": "auto" } ]
+    },
+    {
+      "name": "Agenda Digitale", "authority": 0.75, "lang": "it", "enabled": true, "pro_fit": 0.9,
+      "feeds": [ { "url": "https://www.agendadigitale.eu/feed/", "cat": "auto", "area": "professione", "default_cat": "tecnologia" } ]
+    },
+    {
+      "name": "HubSpot Blog", "authority": 0.65, "lang": "en", "enabled": true, "pro_fit": 0.9,
+      "feeds": [ { "url": "https://blog.hubspot.com/marketing/rss.xml", "cat": "auto", "area": "professione", "default_cat": "marketing" } ]
+    },
+    {
+      "name": "TechCrunch", "authority": 0.80, "lang": "en", "enabled": true, "pro_fit": 0.9,
+      "feeds": [ { "url": "https://techcrunch.com/feed/", "cat": "auto", "area": "professione", "default_cat": "tecnologia" } ]
+    },
+
+    {
+      "name": "Instagram – fabripesc", "authority": 0.50, "lang": "it", "enabled": false, "pro_fit": 0.6,
+      "_note": "Instagram non offre RSS ufficiale. Genera un feed con un servizio esterno (es. RSS.app) e incolla qui l'URL, poi enabled: true.",
+      "feeds": [ { "url": "", "cat": "auto", "area": "professione", "default_cat": "comunicazione" } ]
+    },
+    {
+      "name": "LinkedIn", "authority": 0.50, "lang": "it", "enabled": false, "pro_fit": 0.8,
+      "_note": "LinkedIn non offre RSS ufficiale e il feed personale richiede login. Usa un servizio esterno per singole pagine/aziende e incolla qui gli URL dei feed.",
+      "feeds": [ { "url": "", "cat": "auto", "area": "professione", "default_cat": "comunicazione" } ]
+    }
+  ]
+}

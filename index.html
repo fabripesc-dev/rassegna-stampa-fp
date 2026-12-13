@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0f12'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23e0b35c' text-anchor='middle'%3EFP%3C/text%3E%3C/svg%3E">
+<title>RASSEGNA STAMPA FP</title>
+<style>
+:root{--bg:#0e0f12;--panel:#15171c;--panel2:#1b1e25;--line:#23262e;--text:#e8eaef;--mute:#8b91a1;--att:#e0b35c;--pro:#62b6cb;--star:#f2c14e;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+header.top{position:sticky;top:0;z-index:10;background:rgba(14,15,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px;white-space:nowrap}
+.brand b{color:var(--att);font-weight:700}
+.search input{width:100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.search input::placeholder{color:var(--mute)}
+nav{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:6px 12px;border-radius:999px;color:var(--mute);font-size:14px;white-space:nowrap}
+nav a.on{background:var(--panel2);color:var(--text)}
+nav small{margin-left:5px;color:var(--mute);font-size:12px}
+@media(min-width:760px){header.top{grid-template-columns:auto 1fr 260px;padding:10px 28px}nav{grid-column:auto}.search{grid-column:3;grid-row:1}}
+
+main{max-width:1500px;margin:0 auto;padding:18px 16px 40px}
+@media(min-width:760px){main{padding:24px 28px 56px}}
+section{margin-bottom:34px}
+h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;font-weight:600;display:flex;align-items:center;gap:8px}
+h2 i{width:8px;height:8px;border-radius:50%;display:inline-block}
+h2 i.attualita{background:var(--att)}h2 i.professione{background:var(--pro)}
+
+.top5{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.top5 .card{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{display:block;aspect-ratio:16/9;background:var(--panel2)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:12px 13px 10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:0 6px;font-size:12px;color:var(--mute);align-items:center}
+.meta .src{color:var(--text);font-weight:600}
+.meta .cat.attualita{color:var(--att)}.meta .cat.professione{color:var(--pro)}
+.card h3{margin:0;font-size:15px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.card.seen h3{color:var(--mute);font-weight:500}
+.also{font-size:12px;color:var(--mute)}
+.rank.inline{position:static;background:var(--panel2);margin-right:2px}
+.rank{position:absolute;top:8px;left:8px;z-index:2;min-width:24px;height:24px;border-radius:12px;background:rgba(14,15,18,.82);border:1px solid var(--line);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 7px}
+.actions{display:flex;align-items:center;gap:2px;margin-top:auto;padding-top:4px}
+.stars{display:flex}
+.stars button,.ic{background:none;border:0;padding:3px;color:#4a4f5c;font-size:18px;line-height:1;border-radius:6px}
+.stars button.f{color:var(--star)}
+.stars button:hover{color:var(--star)}
+.sp{flex:1}
+.ic{display:grid;place-items:center;width:30px;height:28px}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic[aria-pressed=true]{color:var(--text)}
+.ic.fav[aria-pressed=true]{color:#ef6a7d}.ic.fav[aria-pressed=true] svg{fill:currentColor}
+.ic.later[aria-pressed=true]{color:var(--pro)}.ic.later[aria-pressed=true] svg{fill:currentColor}
+.ic:hover{color:var(--text)}
+
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.chips::-webkit-scrollbar{display:none}
+.chip,select{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mute);white-space:nowrap}
+select{background:var(--panel);padding-right:8px}
+.chip.on{background:var(--panel2);color:var(--text);border-color:#343843}
+.more{display:block;margin:18px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 20px;color:var(--mute)}
+.empty{color:var(--mute);padding:40px 8px;text-align:center}
+.note{color:var(--mute);font-size:13px;margin:0 0 14px}
+
+.cal{display:grid;gap:22px}
+@media(min-width:900px){.cal{grid-template-columns:320px 1fr;align-items:start}.calbox{position:sticky;top:110px}}
+.calbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;text-transform:capitalize;font-weight:600}
+.calhead button{background:none;border:1px solid var(--line);border-radius:8px;width:32px;height:30px;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cgrid .dow{font-size:11px;color:var(--mute);text-align:center;padding-bottom:2px}
+.cell{aspect-ratio:1;border-radius:8px;border:1px solid transparent;background:none;color:#555b69;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;padding:0}
+.cell.has{color:var(--text);background:var(--panel2)}
+.cell.has small{font-size:10px;color:var(--mute);line-height:1}
+.cell.today{border-color:#343843}
+.cell.sel{background:var(--text);color:var(--bg)}.cell.sel small{color:#555}
+.cell:disabled{cursor:default}
+.dayt{font-size:18px;font-weight:600;margin:0 0 4px}.dayt::first-letter{text-transform:uppercase}
+
+footer{max-width:1500px;margin:0 auto;padding:0 16px 36px;color:var(--mute);font-size:12px}
+@media(min-width:760px){footer{padding:0 28px 36px}}
+footer details{margin-top:6px}footer li{margin:2px 0;word-break:break-all}
+.warn{color:var(--att)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">RASSEGNA STAMPA <b>FP</b></div>
+  <div class="search"><input id="q" type="search" placeholder="Cerca…" enterkeyhint="search" autocomplete="off" aria-label="Cerca nello storico"></div>
+  <nav id="nav" aria-label="Sezioni"></nav>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+"use strict";
+const TZ = "Europe/Rome";
+const app = document.getElementById("app");
+
+/* ---------- utilità ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  }
+  return e;
+}
+const safeUrl = u => { try { const x = new URL(u); return (x.protocol === "http:" || x.protocol === "https:") ? x.href : null; } catch { return null; } };
+const fmtTime = new Intl.DateTimeFormat("it-IT", { timeZone: TZ, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const fmtLong = new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const fmtMonth = new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", month: "long", year: "numeric" });
+const romeToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
+const SVG = {
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.6 5 6.7 5c1.9 0 3.4 1 5.3 3 1.9-2 3.4-3 5.3-3 3.1 0 5 3 3.9 6.2-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>',
+  mark: '<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>'
+};
+
+/* ---------- dati dell'utente (voti, preferiti, da leggere): salvati nel browser ---------- */
+const LS = "rsfp.v1";
+const U = (() => { let d; try { d = JSON.parse(localStorage.getItem(LS) || "{}"); } catch { d = {}; } d.items ??= {}; d.seen ??= {}; return d; })();
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(U)); } catch {} };
+function setFlag(it, key, val) {
+  let e = U.items[it.id];
+  if (!e) e = U.items[it.id] = { t: Date.now(), snap: { id: it.id, title: it.title, link: it.link, image: it.image || "", source: it.source, cat: it.cat, area: it.area, published: it.published } };
+  if (val) e[key] = val; else delete e[key];
+  if (!e.vote && !e.fav && !e.later) delete U.items[it.id];
+  save();
+}
+function markSeen(it, el) {
+  U.seen[it.id] = 1;
+  const k = Object.keys(U.seen);
+  if (k.length > 4000) k.slice(0, 1000).forEach(x => delete U.seen[x]);
+  save(); el.classList.add("seen");
+}
+
+/* ---------- stato ---------- */
+const state = { idx: null, days: new Map(), q: "", tok: 0, showN: 60, f: { area: "all", cat: "all", vote: "any" }, cal: { month: null, sel: null } };
+const view = () => (location.hash.replace("#", "") || "oggi");
+const cats = () => state.idx?.categories || [];
+const catLabel = id => cats().find(c => c.id === id)?.label || id;
+
+async function getJSON(path) {
+  const r = await fetch(path + "?v=" + encodeURIComponent(state.idx?.updated || Date.now()), { cache: "no-cache" });
+  if (!r.ok) throw new Error(path + " → " + r.status);
+  return r.json();
+}
+const getDay = d => {
+  if (!state.days.has(d)) state.days.set(d, getJSON(`data/days/${d}.json`).then(j => j.items || []).catch(() => []));
+  return state.days.get(d);
+};
+
+/* ---------- card ---------- */
+function card(it, opt = {}) {
+  const link = safeUrl(it.link) || "#";
+  const img = safeUrl(it.image);
+  const el = h("article", { class: "card" + (U.seen[it.id] ? " seen" : "") });
+  const seen = () => markSeen(it, el);
+  const when = new Date(it.published);
+  const meta = h("div", { class: "meta" },
+    h("span", { class: "src", text: it.source }), "·",
+    h("span", { class: "cat " + it.area, text: catLabel(it.cat) }), "·",
+    h("time", { datetime: it.published, text: fmtTime.format(when) }));
+  const rankEl = opt.rank ? h("span", { class: "rank", text: opt.rank }) : null;
+  const toInline = () => { if (rankEl) { rankEl.classList.add("inline"); meta.prepend(rankEl); } };
+  if (img) {
+    el.append(h("a", { class: "thumb", href: link, target: "_blank", rel: "noopener noreferrer", tabindex: "-1", "aria-hidden": "true", onclick: seen, onauxclick: seen },
+      h("img", { src: img, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: e => { e.target.closest(".thumb")?.remove(); toInline(); } })));
+    if (rankEl) el.append(rankEl);
+  }
+  if (!img) toInline();
+  const stars = h("div", { class: "stars", role: "group", "aria-label": "Il tuo voto" });
+  const paint = () => {
+    const v = U.items[it.id]?.vote || 0;
+    [...stars.children].forEach((b, i) => { b.classList.toggle("f", i < v); b.textContent = i < v ? "★" : "☆"; b.setAttribute("aria-pressed", String(i + 1 === v)); });
+  };
+  for (let n = 1; n <= 5; n++) {
+    stars.append(h("button", { type: "button", "aria-label": `Voto ${n} su 5`, onclick: () => { setFlag(it, "vote", (U.items[it.id]?.vote === n) ? 0 : n); paint(); if (state.f.vote !== "any") render(); } }));
+  }
+  const toggle = (key, cls, label, svg) => {
+    const b = h("button", { type: "button", class: "ic " + cls, "aria-label": label, title: label });
+    b.innerHTML = svg;
+    const sync = () => b.setAttribute("aria-pressed", String(!!U.items[it.id]?.[key]));
+    b.addEventListener("click", () => { setFlag(it, key, !U.items[it.id]?.[key]); sync(); renderNav(); if (view() === (key === "fav" ? "preferiti" : "dopo")) render(); });
+    sync(); return b;
+  };
+  el.append(h("div", { class: "body" },
+    meta,
+    h("h3", {}, h("a", { href: link, target: "_blank", rel: "noopener noreferrer", text: it.title, title: it.title_orig || null, onclick: seen, onauxclick: seen })),
+    it.n_src > 1 ? h("span", { class: "also", text: `Anche su altre ${it.n_src - 1} ${it.n_src - 1 === 1 ? "testata" : "testate"}` }) : null,
+    h("div", { class: "actions" }, stars, h("span", { class: "sp" }),
+      toggle("later", "later", "Da leggere più tardi", SVG.mark), toggle("fav", "fav", "Preferito", SVG.heart))));
+  paint();
+  return el;
+}
+
+/* ---------- filtri ---------- */
+function applyFilters(items) {
+  const f = state.f;
+  return items.filter(it => {
+    if (f.area !== "all" && it.area !== f.area) return false;
+    if (f.cat !== "all" && it.cat !== f.cat) return false;
+    const v = U.items[it.id]?.vote || 0;
+    if (f.vote === "unrated" && v) return false;
+    if (/^ge\d$/.test(f.vote) && v < +f.vote.slice(2)) return false;
+    return true;
+  });
+}
+function filtersBar() {
+  const f = state.f;
+  const chip = (label, on, fn) => h("button", { type: "button", class: "chip" + (on ? " on" : ""), onclick: fn, text: label });
+  const areas = [["all", "Tutte"], ["attualita", state.idx.areas.attualita || "Attualità"], ["professione", state.idx.areas.professione || "Professione"]];
+  const list = cats().filter(c => f.area === "all" || c.area === f.area);
+  const sel = h("select", { "aria-label": "Filtra per voto", onchange: e => { f.vote = e.target.value; render(); } },
+    [["any", "Qualsiasi voto"], ["unrated", "Senza voto"], ["ge1", "Voto ≥ 1"], ["ge2", "Voto ≥ 2"], ["ge3", "Voto ≥ 3"], ["ge4", "Voto ≥ 4"], ["ge5", "Voto 5"]].map(([v, l]) => h("option", { value: v, text: l })));
+  sel.value = f.vote;
+  return h("div", { class: "filters" },
+    h("div", { class: "chips" }, areas.map(([v, l]) => chip(l, f.area === v, () => { f.area = v; f.cat = "all"; state.showN = 60; render(); })), sel),
+    h("div", { class: "chips" }, chip("Tutte le categorie", f.cat === "all", () => { f.cat = "all"; state.showN = 60; render(); }),
+      list.map(c => chip(c.label, f.cat === c.id, () => { f.cat = c.id; state.showN = 60; render(); }))));
+}
+function gridOf(items, emptyMsg) {
+  if (!items.length) return h("p", { class: "empty", text: emptyMsg });
+  const box = h("div");
+  box.append(h("div", { class: "grid" }, items.slice(0, state.showN).map(it => card(it))));
+  if (items.length > state.showN) box.append(h("button", { class: "more", type: "button", text: `Mostra altre (${items.length - state.showN})`, onclick: () => { state.showN += 60; render(); } }));
+  return box;
+}
+
+/* ---------- viste ---------- */
+function topN(items, area, n) {
+  const used = new Set(), out = [];
+  for (const it of items.filter(i => i.area === area).sort((a, b) => b.score - a.score)) {
+    const k = it.cluster || it.id;
+    if (used.has(k)) continue;
+    used.add(k); out.push(it);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+async function viewOggi() {
+  const dates = Object.keys(state.idx.dates).sort();
+  const last = dates.at(-1);
+  if (!last) return emptyState();
+  const prev = new Date(Date.parse(last + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
+  const [a, b] = await Promise.all([getDay(last), getDay(prev)]);
+  const ref = Math.min(Date.now(), Date.parse(state.idx.updated) || Date.now());
+  let win = [...a, ...b].filter(it => { const t = Date.parse(it.published); return t >= ref - 30 * 36e5 && t <= ref + 36e5; });
+  if (!win.length) win = a;
+  const n = state.idx.top_n || 5;
+  const root = h("div");
+  for (const area of ["attualita", "professione"]) {
+    const top = topN(win, area, n);
+    root.append(h("section", {},
+      h("h2", {}, h("i", { class: area }), `${state.idx.areas[area] || area} · le ${n} più rilevanti`),
+      top.length ? h("div", { class: "top5" }, top.map((it, i) => card(it, { rank: i + 1 }))) : h("p", { class: "empty", text: "Nessuna notizia disponibile." })));
+  }
+  const all = applyFilters(win).sort((x, y) => y.published.localeCompare(x.published));
+  root.append(h("section", {}, h("h2", { text: "Ultime 24 ore" }), filtersBar(), gridOf(all, "Nessuna notizia con questi filtri.")));
+  return root;
+}
+
+async function viewCal() {
+  const dates = state.idx.dates, keys = Object.keys(dates).sort();
+  if (!state.cal.sel) state.cal.sel = keys.at(-1) || romeToday();
+  if (!state.cal.month) state.cal.month = state.cal.sel.slice(0, 7);
+  const [y, m] = state.cal.month.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1)), off = (first.getUTCDay() + 6) % 7, dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const shift = d => { const t = new Date(Date.UTC(y, m - 1 + d, 1)); state.cal.month = t.toISOString().slice(0, 7); render(); };
+  const grid = h("div", { class: "cgrid" }, ["L", "M", "M", "G", "V", "S", "D"].map(d => h("div", { class: "dow", text: d })));
+  for (let i = 0; i < off; i++) grid.append(h("div"));
+  const today = romeToday();
+  for (let d = 1; d <= dim; d++) {
+    const key = `${state.cal.month}-${String(d).padStart(2, "0")}`, n = dates[key];
+    grid.append(h("button", { type: "button", class: "cell" + (n ? " has" : "") + (key === state.cal.sel ? " sel" : "") + (key === today ? " today" : ""), disabled: !n, "aria-label": n ? `${key}: ${n} notizie` : key,
+      onclick: () => { state.cal.sel = key; state.showN = 60; render(); } }, String(d), n ? h("small", { text: n }) : null));
+  }
+  const box = h("div", { class: "calbox" },
+    h("div", { class: "calhead" }, h("button", { type: "button", "aria-label": "Mese precedente", onclick: () => shift(-1), text: "‹" }), h("span", { text: fmtMonth.format(first) }), h("button", { type: "button", "aria-label": "Mese successivo", onclick: () => shift(1), text: "›" })),
+    grid);
+  const items = await getDay(state.cal.sel);
+  const list = applyFilters(items);
+  const side = h("div", {},
+    h("p", { class: "dayt", text: fmtLong.format(new Date(state.cal.sel + "T12:00:00Z")) }),
+    h("p", { class: "note", text: `${items.length} notizie archiviate · ${list.length} con i filtri attuali` }),
+    filtersBar(), gridOf(list, "Nessuna notizia per questo giorno e questi filtri."));
+  return h("div", { class: "cal" }, box, side);
+}
+
+function viewSaved(key) {
+  const items = Object.values(U.items).filter(e => e[key]).sort((a, b) => b.t - a.t).map(e => e.snap);
+  const title = key === "fav" ? "Preferiti" : "Da leggere";
+  const list = applyFilters(items);
+  return h("section", {},
+    h("h2", { text: `${title} · ${items.length}` }),
+    items.length ? filtersBar() : null,
+    gridOf(list, items.length ? "Nessuna notizia con questi filtri." : key === "fav" ? "Nessun preferito: tocca il cuore su una notizia." : "Niente in lista: tocca il segnalibro su una notizia."),
+    h("p", { class: "note", text: "Voti, preferiti e lista “da leggere” sono salvati in questo browser: su un altro dispositivo non compaiono." }));
+}
+
+async function viewSearch() {
+  const words = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const keys = Object.keys(state.idx.dates).sort().reverse();
+  const days = await Promise.all(keys.map(getDay));
+  const hits = [];
+  days.forEach(items => items.forEach(it => { const t = (it.title + " " + (it.title_orig || "") + " " + it.source).toLowerCase(); if (words.every(w => t.includes(w))) hits.push(it); }));
+  hits.sort((a, b) => b.published.localeCompare(a.published));
+  const list = applyFilters(hits);
+  return h("section", {},
+    h("h2", { text: `Ricerca “${state.q.trim()}” · ${hits.length} risultati in ${keys.length} giorni` }),
+    filtersBar(), gridOf(list, "Nessun risultato."));
+}
+
+const emptyState = () => h("div", { class: "empty" },
+  h("p", { text: "Nessun dato ancora." }),
+  h("p", { class: "note", text: "Avvia il primo aggiornamento: su GitHub apri Actions → “Aggiorna rassegna” → Run workflow." }));
+
+/* ---------- navigazione, footer, render ---------- */
+function renderNav() {
+  const nFav = Object.values(U.items).filter(e => e.fav).length, nLater = Object.values(U.items).filter(e => e.later).length;
+  const item = (id, label, n) => h("a", { href: "#" + id, class: view() === id ? "on" : "", onclick: () => { state.showN = 60; state.f = { area: "all", cat: "all", vote: "any" }; } }, label, n ? h("small", { text: n }) : null);
+  document.getElementById("nav").replaceChildren(item("oggi", "Oggi"), item("calendario", "Calendario"), item("preferiti", "Preferiti", nFav), item("dopo", "Da leggere", nLater));
+}
+function renderFoot() {
+  const f = document.getElementById("foot");
+  if (!state.idx) { f.replaceChildren(); return; }
+  const st = state.idx.status || [], bad = st.filter(s => !s.ok);
+  const upd = new Date(state.idx.updated), hrs = (Date.now() - upd) / 36e5;
+  f.replaceChildren(
+    h("div", {}, `Ultimo aggiornamento: ${fmtTime.format(upd)}`, hrs > 26 ? h("span", { class: "warn", text: ` · dati fermi da ${Math.round(hrs)} ore` }) : null,
+      ` · Fonti raggiunte: ${st.length - bad.length}/${st.length} · Storico: ${state.idx.retention_days} giorni`),
+    bad.length ? h("details", {}, h("summary", { text: `${bad.length} feed non raggiungibili` }), h("ul", {}, bad.map(s => h("li", { text: `${s.source} — ${s.url} (${s.error || "errore"})` })))) : null);
+}
+async function render() {
+  const my = ++state.tok, y = scrollY;
+  renderNav();
+  let el;
+  try {
+    if (!state.idx) el = emptyState();
+    else if (state.q.trim().length >= 2) el = await viewSearch();
+    else { const v = view(); el = await (v === "calendario" ? viewCal() : v === "preferiti" ? viewSaved("fav") : v === "dopo" ? viewSaved("later") : viewOggi()); }
+  } catch (e) { el = h("p", { class: "empty", text: "Errore di caricamento: " + e.message }); }
+  if (my !== state.tok) return;
+  app.replaceChildren(el); renderFoot(); scrollTo(0, y);
+}
+
+let timer;
+document.getElementById("q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value; state.showN = 60; render(); }, 350); });
+addEventListener("hashchange", () => { scrollTo(0, 0); render(); });
+
+(async () => {
+  try { state.idx = await getJSON("data/index.json"); } catch { state.idx = null; }
+  render();
+})();
+</script>
+</body>
+</html>
